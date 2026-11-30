@@ -925,3 +925,506 @@ button { cursor: pointer; }
   .memory-grid { max-width: 320px; }
   .game-stage { padding: 20px 12px; }
 }
+/* =========================================
+   KATA KITA V2.0 — GAME DESIGN UPGRADE
+========================================= */
+
+.game-menu {
+  animation: gameEnter .5s ease;
+}
+
+.game-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.game-back {
+  border: 0;
+  background: var(--surface, #f1f3f8);
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.game-live {
+  color: #20b982;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.game-heading {
+  margin-bottom: 24px;
+}
+
+.game-heading h2 {
+  font-size: clamp(25px, 5vw, 36px);
+  margin-bottom: 7px;
+}
+
+.game-heading p {
+  opacity: .7;
+}
+
+.game-difficulty {
+  margin-bottom: 25px;
+}
+
+.difficulty-options {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.difficulty-options button {
+  border: 1px solid #dce2ee;
+  border-radius: 12px;
+  padding: 9px 20px;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.difficulty-options button.selected {
+  background: #245bdb;
+  color: white;
+  border-color: #245bdb;
+}
+
+.game-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-menu-card {
+  text-align: left;
+  padding: 22px;
+  min-height: 150px;
+  border: 1px solid #e6eaf2;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.game-menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #142c5015;
+}
+
+.game-menu-card span {
+  font-size: 30px;
+}
+
+.game-menu-card strong {
+  font-size: 16px;
+}
+
+.game-menu-card small {
+  color: #778196;
+  line-height: 1.5;
+}
+
+.game-hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.hud-item {
+  padding: 15px;
+  background: #f1f5ff;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hud-item small {
+  color: #75819a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hud-item strong {
+  font-size: 23px;
+  color: #245bdb;
+}
+
+.game-primary-btn {
+  background: #245bdb;
+  color: white;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 15px;
+}
+
+.game-primary-btn:hover {
+  background: #1745b4;
+  transform: translateY(-2px);
+}
+
+.game-primary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.game-question-card,
+.truefalse-card,
+.scramble-card {
+  background: white;
+  border: 1px solid #e6eaf2;
+  border-radius: 22px;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.question-label {
+  display: inline-block;
+  background: #edf2ff;
+  color: #245bdb;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.game-answer-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.game-answer-list button {
+  background: #f6f8fc;
+  border: 1px solid #e2e7f0;
+  border-radius: 13px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.game-answer-list button:hover {
+  background: #edf2ff;
+  border-color: #245bdb;
+}
+
+.spin-area {
+  text-align: center;
+}
+
+.spin-wheel {
+  font-size: 100px;
+  margin: 25px auto;
+  width: fit-content;
+}
+
+.spin-wheel.spinning {
+  animation: spinWheel 1.1s cubic-bezier(.2,.8,.3,1);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.memory-card {
+  min-height: 100px;
+  border: 0;
+  border-radius: 15px;
+  background: #245bdb;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  padding: 10px;
+  transition: .3s;
+  font-weight: 700;
+}
+
+.memory-card .memory-front {
+  font-size: 28px;
+}
+
+.memory-card .memory-back {
+  display: none;
+  font-size: 13px;
+}
+
+.memory-card.flipped {
+  background: #fff3d5;
+  color: #26334d;
+  outline: 2px solid #f2c75c;
+}
+
+.memory-card.flipped .memory-front {
+  display: none;
+}
+
+.memory-card.flipped .memory-back {
+  display: block;
+}
+
+.memory-card.matched {
+  background: #d9f7e9;
+  color: #16885d;
+  outline: 2px solid #5cc99a;
+  cursor: default;
+}
+
+.truefalse-card {
+  text-align: center;
+}
+
+.truefalse-card h2 {
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.truefalse-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.truefalse-actions button {
+  border: 0;
+  border-radius: 14px;
+  padding: 15px 25px;
+  font-weight: 800;
+  cursor: pointer;
+  color: white;
+  flex: 1;
+}
+
+.tf-true {
+  background: #1ca875;
+}
+
+.tf-false {
+  background: #e85b65;
+}
+
+.truefalse-actions button:disabled {
+  opacity: .5;
+}
+
+.answer-feedback {
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.answer-feedback.correct {
+  background: #e0f8eb;
+  color: #16885d;
+}
+
+.answer-feedback.wrong {
+  background: #fff0ed;
+  color: #d64d4d;
+}
+
+.scramble-card {
+  text-align: center;
+}
+
+.scramble-letters {
+  font-size: clamp(23px, 6vw, 36px);
+  letter-spacing: 7px;
+  font-weight: 900;
+  color: #245bdb;
+  margin: 25px 0;
+}
+
+.game-input {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 1px solid #dce2ee;
+  border-radius: 13px;
+  font-size: 16px;
+  outline: none;
+}
+
+.game-input:focus {
+  border-color: #245bdb;
+  box-shadow: 0 0 0 3px #245bdb18;
+}
+
+.match-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.match-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-column h3 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #778196;
+  margin-bottom: 5px;
+}
+
+.match-option {
+  border: 1px solid #e1e7f0;
+  background: white;
+  border-radius: 12px;
+  padding: 13px 10px;
+  min-height: 55px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.match-option.selected {
+  border: 2px solid #245bdb;
+  background: #edf2ff;
+}
+
+.match-option.matched {
+  background: #ddf7e9;
+  color: #16885d;
+  border-color: #8cdbb5;
+  cursor: default;
+}
+
+.game-note {
+  font-size: 13px;
+  color: #778196;
+  margin-top: 15px;
+}
+
+.game-result-screen {
+  text-align: center;
+  padding: 35px 15px;
+  animation: gameEnter .5s ease;
+}
+
+.result-icon {
+  font-size: 75px;
+  margin-bottom: 15px;
+  animation: resultBounce .7s ease;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.result-stats div {
+  background: #f1f5ff;
+  border-radius: 15px;
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.result-stats strong {
+  color: #245bdb;
+  font-size: 24px;
+}
+
+.result-stats small {
+  color: #778196;
+}
+
+.pop-in {
+  animation: gameEnter .35s ease;
+}
+
+.shake {
+  animation: gameShake .35s ease;
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(1080deg); }
+}
+
+@keyframes gameEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes resultBounce {
+  0% { transform: scale(.5); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gameShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (max-width: 600px) {
+  .game-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-menu-card {
+    min-height: 115px;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .memory-card {
+    min-height: 85px;
+    font-size: 11px;
+  }
+
+  .match-layout {
+    gap: 8px;
+  }
+
+  .match-option {
+    font-size: 10px;
+    padding: 10px 6px;
+  }
+
+  .truefalse-actions {
+    flex-direction: column;
+  }
+
+  .result-stats {
+    gap: 7px;
+  }
+}
