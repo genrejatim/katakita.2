@@ -1,0 +1,90 @@
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-9deg); }
+  50% { transform: translateY(-15px) rotate(-5deg); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(15px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.mascot {
+  animation: float 4s ease-in-out infinite;
+}
+
+.orbit-one {
+  animation: orbit 25s linear infinite;
+}
+
+.orbit-two {
+  animation: orbit 35s linear infinite reverse;
+}
+
+.spark-one { animation: bounce 2s infinite; }
+.spark-two { animation: pulse 2s infinite; }
+
+.page.active {
+  animation: popIn .4s ease both;
+}
+
+.quick-card,
+.game-card,
+.stat-card,
+.material-card,
+.category-card,
+.badge-card {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.answer-option.correct {
+  animation: pulse .4s ease;
+}
+
+.answer-option.wrong {
+  animation: shake .3s ease;
+}
+
+.memory-card.flipped {
+  animation: popIn .25s ease;
+}
+
+.btn-primary:active,
+.btn-outline:active,
+.game-button:active {
+  transform: scale(.96);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
