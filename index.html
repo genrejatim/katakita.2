@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B67">
+  <meta name="description" content="KATA KITA - Platform edukasi dan permainan interaktif GenRe Jawa Timur.">
+  <title>KATA KITA — Learn, Play, Grow!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/gamification.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loader">
+  <div class="loader-logo">K<span>!</span></div>
+  <h2>KATA KITA</h2>
+  <p>Preparing your experience...</p>
+  <div class="loader-line"><span></span></div>
+</div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" onclick="navigate('home');return false;">
+      <div class="brand-icon">K!</div>
+      <div>
+        <strong>KATA KITA</strong>
+        <small>GENRE JAWA TIMUR</small>
+      </div>
+    </a>
+
+    <div class="side-label">MENU UTAMA</div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-page="home" onclick="navigate('home')">
+        <span>⌂</span> Beranda
+      </button>
+      <button class="nav-item" data-page="dashboard" onclick="navigate('dashboard')">
+        <span>▦</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="explore" onclick="navigate('explore')">
+        <span>✦</span> Explore
+      </button>
+
+      <div class="side-label">PLAY & LEARN</div>
+
+      <button class="nav-item" data-page="quiz" onclick="navigate('quiz')">
+        <span>✎</span> Quiz Arena
+      </button>
+      <button class="nav-item" data-page="games" onclick="navigate('games')">
+        <span>♧</span> Game Zone
+      </button>
+
+      <div class="side-label">YOUR JOURNEY</div>
+
+      <button class="nav-item" data-page="achievement" onclick="navigate('achievement')">
+        <span>♛</span> Achievement
+      </button>
+      <button class="nav-item" data-page="profile" onclick="navigate('profile')">
+        <span>◉</span> Profile
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="mini-card">
+        <span>✨</span>
+        <strong>Keep growing!</strong>
+        <p>Belajar hari ini, bersinar esok hari.</p>
+      </div>
+      <small>© 2026 KATA KITA</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb">KATA KITA <span>/</span> <b id="pageName">Beranda</b></div>
+      <div class="top-profile">
+        <div class="xp-pill">⚡ <span id="headerXP">0</span> XP</div>
+        <div class="avatar" id="headerAvatar">G</div>
+      </div>
+    </header>
+
+    <div class="page-container">
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">✦ YOUR SPACE TO GROW</span>
+            <h1>Learn Something.<br><span>Play Something.</span></h1>
+            <p>Tempat seru untuk belajar, bermain, dan mengenal diri sendiri bersama GenRe Jawa Timur.</p>
+            <div class="hero-buttons">
+              <button class="btn-primary" onclick="navigate('explore')">Mulai Explore ↗</button>
+              <button class="btn-outline" onclick="navigate('games')">Explore Games</button>
+            </div>
+            <div class="hero-note">💙 Learn • Play • Explore • Grow</div>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="floating-card fc-one">✦ LEARN</div>
+            <div class="floating-card fc-two">⚡ LEVEL UP</div>
+            <div class="mascot">K<span>!</span></div>
+            <div class="spark spark-one">✦</div>
+            <div class="spark spark-two">✧</div>
+            <div class="spark spark-three">●</div>
+          </div>
+          <div class="hero-decoration">K!</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LET'S GET STARTED</span>
+            <h2>What do you want to do?</h2>
+          </div>
+          <span class="section-tag">Explore your potential ✨</span>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card blue-card" onclick="navigate('explore')">
+            <div class="quick-icon">📚</div>
+            <span>01 / LEARN</span>
+            <h3>Explore Knowledge</h3>
+            <p>Temukan materi edukasi GenRe.</p>
+            <b>Explore →</b>
+            <div class="quick-decoration">✦</div>
+          </div>
+
+          <div class="quick-card yellow-card" onclick="navigate('quiz')">
+            <div class="quick-icon">🧠</div>
+            <span>02 / CHALLENGE</span>
+            <h3>Quiz Arena</h3>
+            <p>Uji pengetahuanmu dengan seru.</p>
+            <b>Take Quiz →</b>
+            <div class="quick-decoration">?</div>
+          </div>
+
+          <div class="quick-card purple-card" onclick="navigate('games')">
+            <div class="quick-icon">🎮</div>
+            <span>03 / PLAY</span>
+            <h3>Game Zone</h3>
+            <p>Mainkan berbagai mini-game.</p>
+            <b>Play Now →</b>
+            <div class="quick-decoration">✧</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR PROGRESS</span>
+            <h2>Keep it up!</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>⚡</span><small>Total XP</small><strong id="homeXP">0</strong><p>Experience points</p></div>
+          <div class="stat-card"><span>🏆</span><small>Level</small><strong id="homeLevel">1</strong><p id="homeRank">Beginner</p></div>
+          <div class="stat-card"><span>🎯</span><small>Completed</small><strong id="homeCompleted">0</strong><p>Challenges finished</p></div>
+        </div>
+
+        <div class="bottom-banner">
+          <div><span class="eyebrow">A LITTLE REMINDER</span><h2>Your journey matters.</h2><p>Setiap langkah kecil adalah bagian dari perjalanan besar.</p></div>
+          <div class="banner-star">✦</div>
+        </div>
+
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="page" id="page-dashboard">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR PERSONAL SPACE</span>
+          <h1>My Dashboard 👋</h1>
+          <p>Lihat perkembangan dan perjalanan belajarmu.</p>
+        </div>
+
+        <div class="level-card">
+          <div><span class="eyebrow">CURRENT LEVEL</span><h2>Level <span id="dashLevel">1</span></h2><p id="dashRank">Beginner Explorer</p></div>
+          <div class="level-number" id="levelNumber">01</div>
+          <div class="progress-wrapper">
+            <div class="progress-label"><span>Progress to next level</span><b id="progressText">0 / 100 XP</b></div>
+            <div class="progress-track"><div class="progress-fill" id="levelProgress"></div></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>⚡</span><small>Total XP</small><strong id="dashXP">0</strong></div>
+          <div class="stat-card"><span>🎮</span><small>Completed</small><strong id="dashCompleted">0</strong></div>
+          <div class="stat-card"><span>🏅</span><small>Badges</small><strong id="dashBadges">0</strong></div>
+        </div>
+
+        <div class="section-heading"><h2>Recent Activity</h2></div>
+        <div id="activityList" class="activity-list"></div>
+      </section>
+
+      <!-- EXPLORE -->
+      <section class="page" id="page-explore">
+        <div class="page-intro">
+          <span class="eyebrow">DISCOVER SOMETHING NEW</span>
+          <h1>Explore Knowledge 📚</h1>
+          <p>Belajar berbagai topik penting dengan cara yang menyenangkan.</p>
+        </div>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="exploreSearch" placeholder="Cari materi edukasi..." oninput="renderExplore()">
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <div class="section-heading"><h2>All Learning Materials</h2></div>
+        <div class="material-grid" id="materialGrid"></div>
+        <div id="materialDetail" class="material-detail"></div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="page" id="page-quiz">
+        <div class="page-intro">
+          <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+          <h1>Quiz Arena 🧠</h1>
+          <p>Berani menerima tantangan? Buktikan pengetahuanmu!</p>
+        </div>
+
+        <div id="quizMenu">
+          <div class="quiz-intro-card">
+            <div><span class="eyebrow">READY FOR A CHALLENGE?</span><h2>Think Fast. Answer Smart.</h2><p>Jawab pertanyaan, kumpulkan XP, dan tingkatkan levelmu.</p><button class="btn-primary" onclick="startQuiz()">Start Challenge →</button></div>
+            <div class="quiz-big-icon">?</div>
+          </div>
+          <div class="section-heading"><h2>Quiz Categories</h2></div>
+          <div class="quick-grid">
+            <div class="quick-card blue-card" onclick="startQuiz('genre')"><div class="quick-icon">💙</div><span>GENRE</span><h3>GenRe Knowledge</h3><p>Pengetahuan dasar GenRe.</p><b>Play →</b></div>
+            <div class="quick-card yellow-card" onclick="startQuiz('krr')"><div class="quick-icon">🌱</div><span>KRR</span><h3>Triad KRR</h3><p>Kenali isu remaja.</p><b>Play →</b></div>
+            <div class="quick-card purple-card" onclick="startQuiz('family')"><div class="quick-icon">🏡</div><span>FAMILY</span><h3>8 Fungsi Keluarga</h3><p>Pelajari fungsi keluarga.</p><b>Play →</b></div>
+          </div>
+        </div>
+
+        <div id="quizArena" class="quiz-arena hidden">
+          <div class="quiz-top"><span id="quizCounter">QUESTION 1/10</span><span id="quizScore">⚡ 0 XP</span></div>
+          <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+          <div class="quiz-question-card">
+            <span class="eyebrow">CHOOSE YOUR ANSWER</span>
+            <h2 id="questionText">Pertanyaan akan muncul di sini.</h2>
+            <div class="answer-grid" id="answerGrid"></div>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+            <button class="btn-primary hidden" id="nextQuestion" onclick="nextQuizQuestion()">Next Question →</button>
+          </div>
+        </div>
+
+        <div id="quizResult" class="result-card hidden"></div>
+      </section>
+
+      <!-- GAMES -->
+      <section class="page" id="page-games">
+        <div class="page-intro">
+          <span class="eyebrow">PLAY & HAVE FUN</span>
+          <h1>Game Zone 🎮</h1>
+          <p>Belajar tidak harus selalu serius. Let's play!</p>
+        </div>
+        <div class="games-grid">
+          <div class="game-card game-blue" onclick="startSpin()"><div class="game-emoji">🎡</div><span>RANDOM CHALLENGE</span><h3>Spin & Answer</h3><p>Putar roda dan dapatkan tantangan acak.</p><button class="game-button">Play Now ↗</button></div>
+          <div class="game-card game-yellow" onclick="startMemory()"><div class="game-emoji">🃏</div><span>MEMORY GAME</span><h3>Memory Match</h3><p>Temukan pasangan kartu yang cocok.</p><button class="game-button">Play Now ↗</button></div>
+          <div class="game-card game-purple" onclick="startTrueFalse()"><div class="game-emoji">⚖️</div><span>QUICK THINKING</span><h3>True or False</h3><p>Uji kemampuanmu dalam menjawab cepat.</p><button class="game-button">Play Now ↗</button></div>
+          <div class="game-card game-green" onclick="startScramble()"><div class="game-emoji">🔤</div><span>WORD PUZZLE</span><h3>Word Scramble</h3><p>Susun huruf menjadi istilah GenRe.</p><button class="game-button">Play Now ↗</button></div>
+          <div class="game-card game-pink" onclick="startMatchIt()"><div class="game-emoji">🧩</div><span>KNOWLEDGE MATCH</span><h3>Match It!</h3><p>Pasangkan istilah dengan penjelasannya.</p><button class="game-button">Play Now ↗</button></div>
+        </div>
+        <div id="gameStage" class="game-stage hidden"></div>
+      </section>
+
+      <!-- ACHIEVEMENT -->
+      <section class="page" id="page-achievement">
+        <div class="page-intro"><span class="eyebrow">CELEBRATE YOUR JOURNEY</span><h1>My Achievements 🏆</h1><p>Setiap pencapaian layak dirayakan.</p></div>
+        <div class="achievement-grid" id="achievementGrid"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page" id="page-profile">
+        <div class="page-intro"><span class="eyebrow">THIS IS YOUR SPACE</span><h1>My Profile ◉</h1></div>
+        <div class="profile-card">
+          <div class="profile-avatar">G</div>
+          <h2 id="profileName">Guest Explorer</h2>
+          <p>Guest Member • KATA KITA</p>
+          <div class="profile-stats"><div><strong id="profileXP">0</strong><small>Total XP</small></div><div><strong id="profileLevel">1</strong><small>Level</small></div><div><strong id="profileCompleted">0</strong><small>Completed</small></div></div>
+          <button class="btn-outline" onclick="changeUsername()">Edit Display Name</button>
+          <button class="btn-danger" onclick="resetProgress()">Reset Progress</button>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <div><strong>KATA KITA.</strong><p>Learn • Play • Explore • Grow</p></div>
+      <span>Made for the next generation 💙</span>
+    </footer>
+
+  </main>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+</body>
+</html>
